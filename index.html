@@ -1,88 +1,111 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تطبيق الأدوية</title>
+<title>دوايا - تطبيق الأدوية</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma} body{margin:0;background:#fff5f7;color:#333}
-header{background:#e75480;color:#fff;padding:18px;text-align:center;border-radius:0 0 20px 20px}
-.wrap{max-width:520px;margin:auto;padding:14px;padding-bottom:90px}
-.card{background:#fff;border:1px solid #ffd6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0001}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
-button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}
-.btn{background:#e75480;color:#fff;width:100%} .btn2{background:#ffe3ec;color:#a12a50;width:100%;margin-top:6px}
-.row{display:flex;gap:8px} .row button{flex:1} .small{font-size:13px;color:#777} .badge{background:#ffe3ec;color:#a12a50;padding:4px 10px;border-radius:20px;font-size:12px}
-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #eee;display:flex;max-width:520px;margin:auto}
-nav button{flex:1;background:none;color:#888;padding:14px} nav button.on{color:#e75480}
-.hidden{display:none} .done{opacity:.75;background:#f8f8f8}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial}
+body{margin:0;background:#F5EDE6;min-height:100vh;display:flex;justify-content:center;padding:18px}
+.phone{width:100%;max-width:420px;background:#FFFBF7;min-height:820px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #0002;position:relative;padding-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 4px}
+.top .icons{display:flex;gap:10px} .ic{width:36px;height:36px;border-radius:50%;background:#F6E8DD;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo{font-weight:800;font-size:16px}
+.head{padding:10px 22px}
+.head h1{margin:0;font-size:34px;font-weight:900;color:#1A1A1A}
+.head .date{color:#8a7a6e;font-size:13px;margin-top:4px}
+.progress{background:#2B211C;color:#fff;border-radius:18px;padding:18px;margin:16px 22px}
+.progress .row1{display:flex;gap:10px;align-items:center}
+.progress b{font-size:17px} .bar{height:8px;background:#ffffff2b;border-radius:20px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#E8B4A0;border-radius:20px;width:0%}
+.progress small{color:#d8c8bd;font-size:12px}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:4px 22px}
+.sec h3{margin:0;font-size:17px} .add{color:#B87A4A;font-weight:800;cursor:pointer;font-size:13px;background:none;border:0}
+.empty{background:#fff;border:1px solid #f0e6dd;border-radius:16px;margin:12px 22px;padding:22px;text-align:center;color:#8a7a6e;font-size:14px;line-height:1.8}
+.card{background:#fff;border:1px solid #f0e6dd;border-radius:16px;margin:12px 22px;padding:14px}
+.card b{font-size:16px} .small{font-size:12px;color:#8a7a6e} .badge{background:#F6E8DD;color:#8a5a3a;padding:4px 10px;border-radius:20px;font-size:11px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #EADCD2;border-radius:12px;margin:6px 0;font-size:14px;background:#fff}
+label{font-size:13px;color:#6b5a4d;font-weight:700}
+.btn{background:#2B211C;color:#fff;width:100%;padding:13px;border:0;border-radius:14px;font-weight:800;cursor:pointer}
+.btn2{background:#F6E8DD;color:#5a3a2a;width:100%;padding:11px;border:0;border-radius:12px;font-weight:700;margin-top:6px;cursor:pointer}
+.row{display:flex;gap:8px} .row button{flex:1}
+.bottomnav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;padding:8px 10px 12px;border-radius:0 0 28px 28px}
+.bottomnav button{flex:1;background:none;border:0;cursor:pointer;color:#9a8a7e;font-size:12px;font-weight:700;padding:6px}
+.bottomnav button.on{background:#F6E8DD;color:#2B211C;border-radius:14px}
+.bottomnav span{display:block;font-size:18px}
+.foot{padding:10px 22px 90px;text-align:center;color:#9a8a7e;font-size:11px;line-height:1.7}
+.hidden{display:none} .done{opacity:.7}
+.nav2{display:flex;gap:8px;padding:0 22px} .nav2 button{flex:1}
 </style></head>
 <body>
-<header><h2 style="margin:0">💊 تطبيق الأدوية</h2><div id="todayCount" class="small" style="color:#fff"></div></header>
-<div class="wrap">
+<div class="phone">
+<div class="top"><div class="icons"><span class="ic">i</span><span class="ic">🔔</span></div><div class="logo">دوايا ✏️</div></div>
+
 <div id="page-home">
-<div id="dueBanner"></div>
-<h3>أدويتي النشطة</h3><div id="activeList"></div>
-<h3>تم ✅</h3><div id="doneList"></div>
+<div class="head"><h1>النهاردة</h1><div class="date" id="dateLine"></div></div>
+<div class="progress"><div class="row1"><span>✨</span><b id="progText">أخدتي 0 من 0 جرعات النهاردة</b></div><div class="bar"><i id="progBar"></i></div><small id="progSub">أضيفي أول دوا علشان نبدأ نتابع معاكي</small></div>
+<div class="sec"><h3>أدويتك النشطة</h3><button class="add" onclick="show('add')">+ أضيفي دوا</button></div>
+<div id="activeList"></div>
+<div class="foot">بياناتك بتتحفظ على جهازك — جاري، أخدت، أجل ساعة، تخطي، وإعادة الكورس.</div>
 </div>
+
 <div id="page-add" class="hidden">
-<h3>إضافة دوا جديد</h3>
-<input id="f_name" placeholder="اسم الدوا" list="names"><datalist id="names"></datalist>
-<select id="f_type"><option value="حبوب">حبوب</option><option value="شراب">شراب</option></select>
-<select id="f_dose"><option>قرص واحد</option><option>قرصين</option><option>نص قرص</option><option>معلقة صغيرة</option><option>معلقة كبيرة</option><option>نص معلقة</option></select>
-<input id="f_interval" type="number" placeholder="كل كام ساعة؟ مثال 8">
-<input id="f_max" type="number" placeholder="الحد الأقصى في اليوم - مثال 4">
-<input id="f_days" type="number" placeholder="مدة الكورس بالأيام - مثال 7">
-<input id="f_time" type="time" value="08:00">
-<textarea id="f_general" placeholder="آثار جانبية عامة (اختياري)"></textarea>
-<textarea id="f_doctor" placeholder="الدكتور قالي لو حصل كذا أعمل كذا"></textarea>
+<div class="head"><h1 style="font-size:26px">أضيفي دوا</h1><div class="date">املي البيانات دي مرة واحدة بس</div></div>
+<div style="padding:0 22px">
+<label>اسم الدوا</label><input id="f_name" placeholder="مثال: بنادول" list="names"><datalist id="names"></datalist>
+<label>النوع</label><select id="f_type"><option value="حبوب">حبوب</option><option value="شراب">شراب</option></select>
+<label>الجرعة</label><select id="f_dose"><option>قرص واحد</option><option>قرصين</option><option>نص قرص</option><option>معلقة صغيرة</option><option>معلقة كبيرة</option><option>نص معلقة</option></select>
+<label>كل كام ساعة؟</label><input id="f_interval" type="number" value="8">
+<label>الحد الأقصى في اليوم</label><input id="f_max" type="number" value="4">
+<label>مدة الكورس بالأيام</label><input id="f_days" type="number" value="7">
+<label>📅 موعد بداية تناول الدوا</label><input id="f_start" type="date">
+<label>وقت أول جرعة</label><input id="f_time" type="time" value="08:00">
+<label>آثار جانبية عامة</label><textarea id="f_general" placeholder="مثال: دوخة، نعاس"></textarea>
+<label>الدكتور قالي لو حصل كذا أعمل كذا</label><textarea id="f_doctor" placeholder="اكتبي تعليمات الدكتور هنا"></textarea>
 <button class="btn" onclick="saveMed()">حفظ الدوا</button>
+<button class="btn2" onclick="show('home')">إلغاء</button>
 </div>
-<div id="page-detail" class="hidden"><div id="detailBox"></div><button class="btn2" onclick="show('home')">رجوع</button></div>
 </div>
-<nav><button id="n-home" class="on" onclick="show('home')">النهاردة</button><button id="n-add" onclick="show('add')">إضافة +</button></nav>
+
+<div id="page-meds" class="hidden"><div class="head"><h1 style="font-size:26px">الأدوية</h1><div class="date">كل أدويتك هنا</div></div><div id="allList"></div></div>
+<div id="page-done" class="hidden"><div class="head"><h1 style="font-size:26px">تم</h1><div class="date">الأدوية اللي خلصت</div></div><div id="doneList"></div></div>
+<div id="page-detail" class="hidden"><div id="detailBox" style="padding:0 4px"></div><div style="padding:0 22px"><button class="btn2" onclick="show('home')">رجوع</button></div></div>
+
+<div class="bottomnav">
+<button id="nav-home" class="on" onclick="show('home')"><span>🏠</span>النهاردة</button>
+<button id="nav-add" onclick="show('add')"><span>+</span>إضافة</button>
+<button id="nav-meds" onclick="show('meds')"><span>📋</span>الأدوية</button>
+<button id="nav-done" onclick="show('done')"><span>🕒</span>تم</button>
+</div>
+</div>
 <script>
 let meds=JSON.parse(localStorage.getItem('meds')||'[]');
 let logs=JSON.parse(localStorage.getItem('logs')||'[]');
 let notes=JSON.parse(localStorage.getItem('notes')||'[]');
 function save(){localStorage.setItem('meds',JSON.stringify(meds));localStorage.setItem('logs',JSON.stringify(logs));localStorage.setItem('notes',JSON.stringify(notes));render();}
-function show(p){document.querySelectorAll('.wrap>div').forEach(d=>d.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(p=='home')document.getElementById('n-home').classList.add('on');if(p=='add')document.getElementById('n-add').classList.add('on');}
+function show(p){['home','add','meds','done','detail'].forEach(x=>{let e=document.getElementById('page-'+x); if(e) e.classList.add('hidden')});document.getElementById('page-'+p).classList.remove('hidden');['home','add','meds','done'].forEach(n=>{let b=document.getElementById('nav-'+n); if(b) b.classList.toggle('on', n==p)});window.scrollTo(0,0);}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function todayCount(mid){return logs.filter(l=>l.mid==mid&&l.date==todayStr()&&l.action=='أخدت').length}
 function saveMed(){
- let m={id:Date.now(),name:document.getElementById('f_name').value||'دوا بدون اسم',type:document.getElementById('f_type').value,dose:document.getElementById('f_dose').value,interval:parseInt(document.getElementById('f_interval').value||8),max:parseInt(document.getElementById('f_max').value||4),days:parseInt(document.getElementById('f_days').value||7),time:document.getElementById('f_time').value,start:todayStr(),status:'نشط',general:document.getElementById('f_general').value,doctor:document.getElementById('f_doctor').value,next:Date.now()};
- if(!m.name) return alert('اكتبي اسم الدوا');
+ let m={id:Date.now(),name:document.getElementById('f_name').value||'دوا بدون اسم',type:document.getElementById('f_type').value,dose:document.getElementById('f_dose').value,interval:parseInt(document.getElementById('f_interval').value||8),max:parseInt(document.getElementById('f_max').value||4),days:parseInt(document.getElementById('f_days').value||7),start:document.getElementById('f_start').value||todayStr(),time:document.getElementById('f_time').value,status:'نشط',general:document.getElementById('f_general').value,doctor:document.getElementById('f_doctor').value,next:Date.now()};
  meds.push(m); save(); show('home'); alert('تم حفظ الدوا ✅');
 }
-function take(id){
- let m=meds.find(x=>x.id==id); let c=todayCount(id);
- if(c>=m.max) return alert('وصلتي للحد الأقصى اليوم ❌ المعاد الجاي بكرة');
- logs.push({mid:id,date:todayStr(),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),action:'أخدت'}); save();
-}
-function postpone(id){let m=meds.find(x=>x.id==id); m.next=Date.now()+3600000; save();}
-function finish(id){let m=meds.find(x=>x.id==id); m.status='تم'; save();}
-function restart(id){
- if(!confirm('هتعيدي نفس الجرعة والمواعيد؟ دوسي موافق للتأكيد، أو إلغاء للتعديل الأول')) return;
- let m=meds.find(x=>x.id==id); m.status='نشط'; m.start=todayStr(); m.next=Date.now(); save();
-}
-function addNote(mid){
- let t=prompt('اكتبي إحساسك بوصفك انتي، مثال: حسيت بدوخة خفيفة'); if(!t) return;
- notes.push({mid:mid,date:todayStr(),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),text:t}); save(); alert('تم تسجيل إحساسك ✅');
-}
-function openDetail(id){
- let m=meds.find(x=>x.id==id); let myLogs=logs.filter(l=>l.mid==id).slice(-10).reverse().map(l=>`<div>• ${l.date} - ${l.time} - ${l.action}</div>`).join('');
- let myNotes=notes.filter(n=>n.mid==id).map(n=>`<div>• ${n.date} ${n.time} - ${n.text}</div>`).join('');
- document.getElementById('detailBox').innerHTML=`<div class="card"><h3>${m.name}</h3><div class="small">${m.type} - ${m.dose} - كل ${m.interval} ساعات</div><p>أخدتي النهاردة: <b>${todayCount(id)} من ${m.max}</b></p><p>مدة الكورس: ${m.days} يوم - بدأ ${m.start}</p><h4>الآثار الجانبية</h4><p><b>معلومات عامة:</b> ${m.general||'لا يوجد'}</p><p><b>الدكتور قالي:</b> ${m.doctor||'لا يوجد'}</p><button class="btn" onclick="addNote(${id})">سجل إحساسك</button><h4>آخر الجرعات</h4>${myLogs||'لسه مفيش جرعات'}<h4>إحساساتك</h4>${myNotes||'لسه مفيش'}<br><button class="btn2" onclick="finish(${id})">إنهاء الكورس - تم</button></div>`;
- show('detail');
-}
+function take(id){let m=meds.find(x=>x.id==id);let c=todayCount(id);if(c>=m.max) return alert('وصلتي للحد الأقصى اليوم ❌ المعاد الجاي بكرة');logs.push({mid:id,date:todayStr(),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),action:'أخدت'});save();}
+function postpone(id){let m=meds.find(x=>x.id==id);m.next=Date.now()+3600000;save();}
+function finish(id){let m=meds.find(x=>x.id==id);m.status='تم';save();}
+function restart(id){if(!confirm('هتعيدي نفس الجرعة والمواعيد؟')) return;let m=meds.find(x=>x.id==id);m.status='نشط';m.start=todayStr();m.next=Date.now();save();}
+function addNote(mid){let t=prompt('اكتبي إحساسك بوصفك انتي، مثال: حسيت بدوخة خفيفة');if(!t) return;notes.push({mid:mid,date:todayStr(),time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),text:t});save();alert('تم تسجيل إحساسك ✅');}
+function openDetail(id){let m=meds.find(x=>x.id==id);let myLogs=logs.filter(l=>l.mid==id).slice(-10).reverse().map(l=>`<div>• ${l.date} - ${l.time} - ${l.action}</div>`).join('');let myNotes=notes.filter(n=>n.mid==id).map(n=>`<div>• ${n.date} ${n.time} - ${n.text}</div>`).join('');document.getElementById('detailBox').innerHTML=`<div class="head"><h1 style="font-size:26px">${m.name}</h1><div class="date">${m.type} - ${m.dose}</div></div><div class="card"><p>📅 بداية الكورس: <b>${m.start}</b></p><p>أخدتي النهاردة: <b>${todayCount(id)} من ${m.max}</b></p><p>مدة الكورس: ${m.days} يوم - كل ${m.interval} ساعات</p><h4>الآثار الجانبية</h4><p><b>معلومات عامة:</b> ${m.general||'لا يوجد'}</p><p><b>الدكتور قالي:</b> ${m.doctor||'لا يوجد'}</p><button class="btn" onclick="addNote(${id})">سجل إحساسك</button><h4>آخر الجرعات</h4>${myLogs||'لسه مفيش جرعات'}<h4>إحساساتك</h4>${myNotes||'لسه مفيش'}<br><button class="btn2" onclick="finish(${id})">إنهاء الكورس - تم</button></div>`;show('detail');}
 function render(){
- let names=[...new Set(meds.map(m=>m.name))]; document.getElementById('names').innerHTML=names.map(n=>`<option value="${n}">`).join('');
- let totalTaken=logs.filter(l=>l.date==todayStr()&&l.action=='أخدت').length;
- document.getElementById('todayCount').innerText='النهاردة أخدتي '+totalTaken+' جرعة';
- let active=meds.filter(m=>m.status=='نشط');
- let done=meds.filter(m=>m.status=='تم');
- document.getElementById('activeList').innerHTML=active.length?active.map(m=>{let c=todayCount(m.id);return `<div class="card"><b>${m.name}</b> <span class="badge">${m.type}</span><div class="small">الجرعة الجاية: ${m.dose} - كل ${m.interval} ساعات</div><div>أخدتي ${c} من ${m.max} النهاردة</div><div class="small">فاضل ${m.days} يوم والكورس يخلص</div><div class="row" style="margin-top:8px"><button class="btn" onclick="take(${m.id})">أخدت ✅</button><button class="btn2" onclick="postpone(${m.id})">أجل ساعة</button></div><button class="btn2" onclick="openDetail(${m.id})">التفاصيل والآثار الجانبية</button></div>`}).join(''):'<p class="small">لسه مفيش أدوية، دوسي إضافة +</p>';
- document.getElementById('doneList').innerHTML=done.length?done.map(m=>`<div class="card done"><b>${m.name}</b> <span class="badge">تم ✅</span><div class="small">${m.dose}</div><button class="btn2" onclick="restart(${m.id})">إعادة الكورس</button> <button class="btn2" onclick="openDetail(${m.id})">التفاصيل</button></div>`).join(''):'<p class="small">مفيش أدوية منتهية</p>';
- let due=active.find(m=>todayCount(m.id)<m.max);
- document.getElementById('dueBanner').innerHTML=due?`<div class="card" style="background:#ffe3ec"><b>🔔 معاد دوا ${due.name} - ${due.dose}</b><div class="row" style="margin-top:8px"><button class="btn" onclick="take(${due.id})">أخدت</button><button class="btn2" onclick="postpone(${due.id})">أجل ساعة</button></div></div>`:'';
+ let d=new Date();let opts={weekday:'long',day:'numeric',month:'long'};document.getElementById('dateLine').innerText=d.toLocaleDateString('ar-EG',opts);
+ document.getElementById('f_start').value=new Date().toISOString().slice(0,10);
+ let names=[...new Set(meds.map(m=>m.name))];document.getElementById('names').innerHTML=names.map(n=>`<option value="${n}">`).join('');
+ let active=meds.filter(m=>m.status=='نشط');let done=meds.filter(m=>m.status=='تم');
+ let totalMax=active.reduce((s,m)=>s+m.max,0);let totalTaken=logs.filter(l=>l.date==todayStr()&&l.action=='أخدت').length;
+ document.getElementById('progText').innerText=`أخدتي ${totalTaken} من ${totalMax} جرعات النهاردة`;
+ document.getElementById('progBar').style.width=totalMax?Math.min(100,totalTaken/totalMax*100)+'%':'0%';
+ document.getElementById('progSub').innerText=active.length?'كملي كده، انتي ماشية صح 👏':'أضيفي أول دوا علشان نبدأ نتابع معاكي';
+ document.getElementById('activeList').innerHTML=active.length?active.map(m=>{let c=todayCount(m.id);return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${m.name}</b><span class="badge">${m.type}</span></div><div class="small">الجرعة: ${m.dose} - كل ${m.interval} ساعات</div><div class="small">📅 بداية الكورس: ${m.start}</div><div style="margin:8px 0">أخدتي ${c} من ${m.max} النهاردة</div><div class="row"><button class="btn" onclick="take(${m.id})">أخدت ✅</button><button class="btn2" style="margin:0" onclick="postpone(${m.id})">أجل ساعة</button></div><button class="btn2" onclick="openDetail(${m.id})">التفاصيل والآثار الجانبية</button></div>`}).join(''):`<div class="empty">مفيش أدوية نشطة — أضيفي دوا من زر<br>«أضيفي دوا»</div>`;
+ document.getElementById('allList').innerHTML=meds.length?meds.map(m=>`<div class="card"><b>${m.name}</b> <span class="badge">${m.status}</span><div class="small">${m.type} - ${m.dose} - بدأ ${m.start}</div><button class="btn2" onclick="openDetail(${m.id})">التفاصيل</button></div>`).join(''):'<div class="empty">لسه مفيش أدوية</div>';
+ document.getElementById('doneList').innerHTML=done.length?done.map(m=>`<div class="card done"><b>${m.name}</b> <span class="badge">تم ✅</span><div class="small">${m.dose} - بدأ ${m.start}</div><button class="btn2" onclick="restart(${m.id})">إعادة الكورس</button></div>`).join(''):'<div class="empty">لسه مفيش أدوية خلصت</div>';
 }
 render();
 </script></body></html>
